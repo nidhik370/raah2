@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<meta name="description" content="RAAH — Premium natural oud car freshener. Phthalate-free, paraben-free. Sourced from Kannauj. Lasts 25-30 days."/>
+<title>RAAH — The Path | Premium Oud Car Freshener</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════
+   RESET & ROOT
+═══════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+ul{list-style:none;}
+
+:root{
+  --gold:#C8901A;
+  --gold-lt:#E4B84A;
+  --gold-dk:#7A5A15;
+  --gold-faint:#3A2808;
+  --bg:#0A0806;
+  --bg2:#111008;
+  --bg3:#1A1408;
+  --bg4:#221A0A;
+  --text:#E8D9B8;
+  --text-md:#9A7A40;
+  --text-sm:#5A4020;
+  --white:#F5EDD8;
+  --ocean:#2A6A9A;
+  --ocean-lt:#5A9AC8;
+  --lav:#6A4AB7;
+  --lav-lt:#9A7AE0;
+  --green:#1D9E75;
+  --red:#E24B4A;
+
+  --nav-h:70px;
+  --section-v:clamp(60px,10vw,120px);
+  --section-h:clamp(20px,5vw,80px);
+  --gap-sm:12px;
+  --gap-md:24px;
+  --gap-lg:48px;
+  --gap-xl:80px;
+  --radius:2px;
+}
+
+/* ═══════════════════════════════
+   BASE
+═══════════════════════════════ */
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--gold-dk);}
+
+/* ═══════════════════════════════
+   TYPOGRAPHY UTILITIES
+═══════════════════════════════ */
+.f-serif{font-family:'Cormorant Garamond',serif;}
+.eyebrow{
+  font-size:clamp(9px,1.5vw,11px);
+  letter-spacing:0.35em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:clamp(12px,2vw,20px);
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,5vw,60px);
+  font-weight:300;
+  line-height:1.05;
+  color:var(--white);
+  margin-bottom:clamp(16px,2vw,24px);
+}
+.section-title em{color:var(--gold);font-style:italic;}
+.section-body{
+  font-size:clamp(13px,1.5vw,15px);
+  line-height:1.9;
+  color:var(--text-md);
+}
+.gold-line{
+  width:48px;height:0.5px;
+  background:var(--gold);opacity:0.6;
+  margin:clamp(20px,3vw,32px) 0;
+}
+
+/* ═══════════════════════════════
+   BUTTONS
+═══════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Jost',sans-serif;
+  font-size:clamp(9px,1.2vw,11px);
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  padding:clamp(12px,2vw,16px) clamp(24px,4vw,40px);
+  transition:all 0.3s ease;
+  white-space:nowrap;
+}
+.btn-gold{background:var(--gold);color:var(--bg);}
+.btn-gold:hover{background:var(--gold-lt);}
+.btn-outline{
+  border:0.5px solid var(--gold);
+  color:var(--gold);background:transparent;
+}
+.btn-outline:hover{background:rgba(200,144,26,0.1);}
+.btn-row{
+  display:flex;flex-wrap:wrap;
+  gap:var(--gap-sm);align-items:center;
+}
+
+/* ═══════════════════════════════
+   REVEAL ANIMATION
+═══════════════════════════════ */
+.reveal{
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity 0.75s ease, transform 0.75s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ═══════════════════════════════
+   NAV
+═══════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:var(--nav-h);
+  display:flex;align-items:center;
+  justify-content:space-between;
+  padding:0 clamp(16px,4vw,60px);
+  border-bottom:0.5px solid rgba(200,144,26,0.12);
+  background:rgba(10,8,6,0.94);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  transition:padding 0.3s;
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,2.5vw,22px);
+  font-weight:700;
+  color:var(--gold);
+  letter-spacing:0.35em;
+  flex-shrink:0;
+}
+.nav-logo small{
+  display:block;
+  font-size:clamp(8px,1vw,10px);
+  letter-spacing:0.2em;
+  color:var(--text-md);
+  font-weight:300;
+  margin-top:2px;
+}
+.nav-links{
+  display:flex;gap:clamp(20px,3vw,40px);
+  align-items:center;
+}
+.nav-links a{
+  font-size:clamp(9px,1vw,11px);
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--text-md);
+  transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{
+  font-size:clamp(9px,1vw,10px);
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  border:0.5px solid var(--gold);
+  padding:clamp(8px,1vw,10px) clamp(16px,2vw,24px);
+  transition:all 0.3s;
+  flex-shrink:0;
+}
+.nav-cta:hover{background:var(--gold);color:var(--bg);}
+
+/* hamburger */
+.hamburger{
+  display:none;
+  flex-direction:column;gap:5px;
+  padding:4px;cursor:pointer;
+}
+.hamburger span{
+  width:22px;height:1px;
+  background:var(--gold);
+  transition:all 0.3s;
+}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+/* mobile menu */
+.mobile-menu{
+  display:none;
+  position:fixed;
+  top:var(--nav-h);left:0;right:0;
+  background:rgba(10,8,6,0.98);
+  backdrop-filter:blur(20px);
+  z-index:199;
+  padding:32px clamp(16px,5vw,40px);
+  border-bottom:0.5px solid rgba(200,144,26,0.15);
+  flex-direction:column;
+  gap:0;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  font-size:13px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--text-md);
+  padding:16px 0;
+  border-bottom:0.5px solid rgba(200,144,26,0.08);
+  transition:color 0.3s;
+}
+.mobile-menu a:hover{color:var(--gold);}
+.mobile-menu .btn{margin-top:20px;align-self:flex-start;}
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:calc(var(--nav-h) + 40px) var(--section-h) 80px;
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(200,144,26,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(200,144,26,0.04) 1px,transparent 1px);
+  background-size:clamp(40px,6vw,70px) clamp(40px,6vw,70px);
+}
+.hero-glow{
+  position:absolute;
+  top:40%;left:50%;
+  transform:translate(-50%,-50%);
+  width:min(700px,100vw);
+  height:min(500px,70vw);
+  background:radial-gradient(ellipse,rgba(200,144,26,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:1;
+  max-width:min(900px,100%);
+  width:100%;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,10vw,120px);
+  font-weight:300;
+  line-height:0.92;
+  color:var(--white);
+  letter-spacing:0.02em;
+  margin-bottom:clamp(16px,3vw,28px);
+}
+.hero-title em{color:var(--gold);font-style:italic;}
+.hero-sub{
+  font-size:clamp(9px,1.5vw,12px);
+  letter-spacing:0.3em;
+  color:var(--text-md);
+  text-transform:uppercase;
+  margin-bottom:clamp(16px,3vw,24px);
+}
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(16px,2.5vw,22px);
+  font-style:italic;
+  color:var(--text-md);
+  margin-bottom:clamp(32px,5vw,56px);
+}
+.hero-btns{
+  display:flex;flex-wrap:wrap;
+  gap:clamp(10px,2vw,16px);
+  justify-content:center;
+}
+.hero-scroll{
+  position:absolute;bottom:clamp(20px,4vw,40px);
+  left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:fadeUp 1s 1.5s both;
+}
+.scroll-line{
+  width:0.5px;height:clamp(40px,5vw,60px);
+  background:var(--gold);
+  animation:pulse 2s infinite;
+}
+.scroll-txt{
+  font-size:8px;letter-spacing:0.3em;
+  color:var(--text-sm);text-transform:uppercase;
+}
+
+@keyframes pulse{0%,100%{opacity:0.3;transform:scaleY(0.6);}50%{opacity:1;transform:scaleY(1);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* ═══════════════════════════════
+   TICKER
+═══════════════════════════════ */
+.ticker{
+  border-top:0.5px solid rgba(200,144,26,0.2);
+  border-bottom:0.5px solid rgba(200,144,26,0.2);
+  background:var(--bg2);
+  padding:14px 0;
+  overflow:hidden;
+}
+.ticker-track{
+  display:flex;gap:0;
+  white-space:nowrap;
+  animation:marquee 22s linear infinite;
+  width:max-content;
+}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:clamp(24px,4vw,60px);
+  font-size:clamp(9px,1.2vw,11px);
+  letter-spacing:0.3em;
+  color:var(--text-md);
+  text-transform:uppercase;
+  padding:0 clamp(24px,4vw,60px);
+}
+.ticker-item::after{
+  content:'◆';color:var(--gold);font-size:5px;
+}
+
+/* ═══════════════════════════════
+   SECTIONS WRAPPER
+═══════════════════════════════ */
+.section{
+  padding:var(--section-v) var(--section-h);
+}
+.section-alt{background:var(--bg2);}
+
+/* ═══════════════════════════════
+   PRODUCTS
+═══════════════════════════════ */
+.products-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:var(--gap-lg);
+  margin-bottom:clamp(40px,6vw,80px);
+  flex-wrap:wrap;
+}
+.products-header .section-body{
+  max-width:320px;
+  text-align:right;
+}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+.pcard{
+  background:var(--bg3);
+  padding:clamp(28px,4vw,52px) clamp(20px,3vw,40px);
+  position:relative;
+  overflow:hidden;
+  transition:background 0.4s;
+  cursor:default;
+}
+.pcard::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:2px;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.45s ease;
+}
+.pcard:hover{background:var(--bg4);}
+.pcard:hover::after{transform:scaleX(1);}
+.pcard.c-oud::after{background:var(--gold);}
+.pcard.c-ocean::after{background:var(--ocean-lt);}
+.pcard.c-lav::after{background:var(--lav-lt);}
+.pcard-num{
+  font-size:10px;letter-spacing:0.3em;
+  color:var(--text-sm);margin-bottom:clamp(20px,3vw,32px);
+}
+.pcard-icon{
+  width:clamp(36px,4vw,52px);
+  height:clamp(36px,4vw,52px);
+  margin-bottom:clamp(16px,2.5vw,28px);
+}
+.pcard-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,2.5vw,30px);
+  font-weight:600;color:var(--white);
+  margin-bottom:4px;
+}
+.pcard-scent{
+  font-size:clamp(8px,1vw,10px);
+  letter-spacing:0.3em;text-transform:uppercase;
+  margin-bottom:clamp(12px,2vw,20px);
+}
+.c-oud .pcard-scent{color:var(--gold);}
+.c-ocean .pcard-scent{color:var(--ocean-lt);}
+.c-lav .pcard-scent{color:var(--lav-lt);}
+.pcard-desc{
+  font-size:clamp(12px,1.3vw,14px);
+  line-height:1.8;color:var(--text-md);
+  margin-bottom:clamp(16px,2vw,24px);
+}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:clamp(20px,3vw,32px);}
+.note{
+  font-size:clamp(8px,0.9vw,9px);letter-spacing:0.15em;
+  padding:3px clamp(8px,1.5vw,12px);
+  border:0.5px solid;text-transform:uppercase;
+}
+.c-oud .note{border-color:rgba(200,144,26,0.3);color:var(--gold-dk);}
+.c-ocean .note{border-color:rgba(42,106,154,0.35);color:#3A6A8A;}
+.c-lav .note{border-color:rgba(106,74,183,0.35);color:#6A4AB7;}
+.pcard-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(20px,2.5vw,26px);
+  color:var(--white);
+}
+.pcard-price span{
+  font-size:clamp(10px,1.2vw,12px);
+  color:var(--text-md);
+  font-family:'Jost',sans-serif;
+  font-weight:300;margin-left:6px;
+}
+
+/* ═══════════════════════════════
+   STORY
+═══════════════════════════════ */
+.story-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(40px,7vw,100px);
+  align-items:center;
+}
+.story-visual{
+  position:relative;
+  height:clamp(360px,50vw,600px);
+  display:flex;align-items:center;justify-content:center;
+}
+.s-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.s-ring{
+  position:absolute;border-radius:50%;border:0.5px solid;
+}
+.s-ring-1{width:55%;height:55%;border-color:rgba(200,144,26,0.12);}
+.s-ring-2{width:75%;height:75%;border-color:rgba(200,144,26,0.07);}
+.s-ring-3{width:95%;height:95%;border-color:rgba(200,144,26,0.04);}
+.arch-card{
+  position:relative;z-index:2;
+  animation:float 4s ease-in-out infinite;
+  width:clamp(100px,15vw,150px);
+}
+.story-stat{
+  position:absolute;
+  background:var(--bg3);
+  border:0.5px solid rgba(200,144,26,0.2);
+  padding:clamp(12px,2vw,18px) clamp(14px,2.5vw,22px);
+  z-index:3;
+}
+.story-stat:nth-of-type(1){top:12%;right:4%;}
+.story-stat:nth-of-type(2){bottom:14%;left:4%;}
+.stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(24px,3.5vw,36px);
+  font-weight:600;color:var(--gold);
+  line-height:1;
+}
+.stat-l{
+  font-size:clamp(8px,1vw,10px);letter-spacing:0.2em;
+  color:var(--text-md);text-transform:uppercase;margin-top:3px;
+}
+
+/* ═══════════════════════════════
+   EVOLVES
+═══════════════════════════════ */
+.evolves-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(40px,8vw,100px);
+  align-items:start;
+}
+.phase{
+  display:flex;gap:clamp(16px,2.5vw,24px);
+  padding:clamp(20px,3vw,28px) 0;
+  border-bottom:0.5px solid rgba(200,144,26,0.1);
+}
+.phase:last-child{border-bottom:none;}
+.phase-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,5vw,56px);
+  font-weight:300;
+  color:var(--gold-faint);
+  line-height:1;flex-shrink:0;
+  width:clamp(44px,6vw,64px);
+}
+.phase-wk{
+  font-size:clamp(8px,1vw,9px);letter-spacing:0.3em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:4px;
+}
+.phase-t{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,2.2vw,24px);
+  font-weight:600;color:var(--white);margin-bottom:6px;
+}
+.phase-d{font-size:clamp(12px,1.3vw,13px);color:var(--text-md);line-height:1.7;}
+
+/* ═══════════════════════════════
+   FORMULA
+═══════════════════════════════ */
+.formula-cols{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(28px,5vw,60px);
+  margin-top:clamp(40px,5vw,60px);
+}
+.col-head{
+  font-size:clamp(8px,1vw,10px);letter-spacing:0.3em;
+  color:var(--text-md);text-transform:uppercase;
+  margin-bottom:clamp(16px,2vw,24px);
+  padding-bottom:12px;
+  border-bottom:0.5px solid rgba(200,144,26,0.2);
+}
+.f-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:clamp(10px,1.5vw,14px) 0;
+  border-bottom:0.5px solid rgba(200,144,26,0.06);
+  gap:8px;
+}
+.f-row:last-child{border-bottom:none;}
+.f-name{font-size:clamp(12px,1.3vw,13px);color:var(--text);font-weight:400;}
+.f-src{font-size:clamp(9px,1vw,11px);color:var(--text-sm);margin-top:2px;}
+.tag{
+  font-size:clamp(8px,0.9vw,9px);letter-spacing:0.15em;
+  text-transform:uppercase;font-weight:500;
+  padding:3px clamp(8px,1.5vw,10px);flex-shrink:0;
+}
+.tag-g{background:rgba(29,158,117,0.15);color:var(--green);}
+.tag-a{background:rgba(200,144,26,0.15);color:var(--gold);}
+.tag-r{font-size:clamp(8px,0.9vw,9px);color:var(--red);letter-spacing:0.1em;text-transform:uppercase;}
+
+/* ═══════════════════════════════
+   WHY RAAH
+═══════════════════════════════ */
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  margin-top:clamp(40px,5vw,60px);
+}
+.why-item{
+  padding:clamp(28px,4vw,44px) clamp(20px,3vw,32px);
+  background:var(--bg3);
+  border-top:0.5px solid rgba(200,144,26,0.1);
+  transition:background 0.35s;
+}
+.why-item:hover{background:var(--bg4);}
+.why-icon{
+  width:clamp(24px,3vw,32px);height:clamp(24px,3vw,32px);
+  margin-bottom:clamp(16px,2.5vw,24px);
+  color:var(--gold);
+}
+.why-t{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(17px,2vw,21px);
+  font-weight:600;color:var(--white);margin-bottom:10px;
+}
+.why-d{font-size:clamp(11px,1.3vw,13px);color:var(--text-md);line-height:1.8;}
+
+/* ═══════════════════════════════
+   TRIO
+═══════════════════════════════ */
+.trio-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(40px,7vw,90px);
+  align-items:center;
+}
+.trio-visual{
+  display:flex;align-items:center;justify-content:center;
+  min-height:clamp(300px,40vw,480px);
+}
+.box-wrap{
+  width:min(300px,90%);
+  position:relative;
+}
+.box-body{
+  background:var(--bg3);
+  border:0.5px solid var(--gold-dk);
+  padding:clamp(28px,4vw,40px);
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:10px;
+}
+.box-body::before{
+  content:'';position:absolute;
+  inset:clamp(5px,1vw,8px);
+  border:0.5px solid rgba(200,144,26,0.18);
+}
+.box-lid{
+  background:var(--bg4);
+  border:0.5px solid var(--gold-dk);
+  border-bottom:none;
+  height:clamp(28px,4vw,38px);
+  display:flex;align-items:center;justify-content:center;
+}
+.box-lid span{
+  font-size:clamp(7px,0.9vw,8px);letter-spacing:0.3em;
+  color:var(--text-sm);text-transform:uppercase;
+}
+.box-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,4vw,40px);font-weight:700;
+  color:var(--gold);letter-spacing:0.4em;
+}
+.box-coll{
+  font-size:clamp(7px,1vw,9px);letter-spacing:0.3em;
+  color:var(--text-md);text-transform:uppercase;
+}
+.box-dots{display:flex;gap:10px;justify-content:center;}
+.box-dot{width:8px;height:8px;border-radius:50%;}
+.tf{
+  display:flex;gap:clamp(12px,2vw,18px);
+  padding:clamp(16px,2vw,22px) 0;
+  border-bottom:0.5px solid rgba(200,144,26,0.08);
+}
+.tf:last-of-type{border-bottom:none;}
+.tf-bar{
+  width:1px;background:var(--gold);opacity:0.35;
+  flex-shrink:0;margin-top:4px;
+}
+.tf-t{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(16px,1.8vw,19px);
+  font-weight:600;color:var(--white);margin-bottom:4px;
+}
+.tf-d{font-size:clamp(11px,1.2vw,13px);color:var(--text-md);line-height:1.7;}
+.trio-price{
+  display:flex;align-items:baseline;gap:10px;
+  margin-top:clamp(20px,3vw,32px);
+}
+.trio-price-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,5vw,56px);font-weight:300;color:var(--gold);
+}
+.trio-price-l{font-size:clamp(11px,1.3vw,13px);color:var(--text-md);line-height:1.5;}
+
+/* ═══════════════════════════════
+   ORIGINS
+═══════════════════════════════ */
+.origins-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  margin-top:clamp(40px,5vw,60px);
+}
+.origin{
+  padding:clamp(32px,5vw,52px) clamp(24px,3.5vw,40px);
+  background:var(--bg3);
+  border-top:0.5px solid rgba(200,144,26,0.1);
+}
+.origin-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,6vw,60px);
+  font-weight:300;color:var(--gold-faint);
+  line-height:1;margin-bottom:clamp(12px,2vw,20px);
+}
+.origin-t{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,2.2vw,23px);
+  font-weight:600;color:var(--white);margin-bottom:10px;
+}
+.origin-d{font-size:clamp(12px,1.3vw,13px);color:var(--text-md);line-height:1.8;}
+
+/* ═══════════════════════════════
+   PULLQUOTE
+═══════════════════════════════ */
+.pullquote{
+  text-align:center;
+  padding:clamp(64px,10vw,100px) var(--section-h);
+  background:var(--bg2);
+  border-top:0.5px solid rgba(200,144,26,0.1);
+  border-bottom:0.5px solid rgba(200,144,26,0.1);
+}
+.pq-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(20px,3.5vw,40px);
+  font-weight:300;font-style:italic;
+  color:var(--white);line-height:1.5;
+  max-width:min(760px,100%);margin:0 auto clamp(16px,3vw,28px);
+}
+.pq-attr{
+  font-size:clamp(8px,1vw,10px);letter-spacing:0.3em;
+  color:var(--text-md);text-transform:uppercase;
+}
+
+/* ═══════════════════════════════
+   BUY
+═══════════════════════════════ */
+.buy{
+  text-align:center;
+  padding:clamp(64px,10vw,120px) var(--section-h);
+}
+.buy-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,6vw,76px);
+  font-weight:300;color:var(--white);
+  line-height:1.05;margin-bottom:clamp(16px,2vw,24px);
+}
+.buy-title em{color:var(--gold);font-style:italic;}
+.buy-desc{
+  font-size:clamp(13px,1.5vw,15px);
+  color:var(--text-md);
+  max-width:min(460px,100%);
+  margin:0 auto clamp(28px,4vw,48px);
+  line-height:1.9;
+}
+.channels{
+  display:flex;flex-wrap:wrap;gap:clamp(8px,1.5vw,12px);
+  justify-content:center;margin-top:clamp(28px,4vw,48px);
+}
+.ch-btn{
+  padding:clamp(9px,1.5vw,12px) clamp(18px,3vw,28px);
+  border:0.5px solid rgba(200,144,26,0.25);
+  font-size:clamp(9px,1vw,10px);letter-spacing:0.2em;
+  color:var(--text-md);text-transform:uppercase;
+  transition:all 0.3s;
+}
+.ch-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+footer{
+  background:var(--bg2);
+  border-top:0.5px solid rgba(200,144,26,0.18);
+  padding:clamp(48px,7vw,72px) var(--section-h) clamp(32px,5vw,48px);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:clamp(28px,5vw,60px);
+  margin-bottom:clamp(36px,5vw,56px);
+}
+.footer-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(20px,2.5vw,28px);
+  font-weight:700;color:var(--gold);
+  letter-spacing:0.3em;margin-bottom:12px;
+}
+.footer-tag{
+  font-size:clamp(12px,1.3vw,13px);
+  color:var(--text-md);line-height:1.8;
+  max-width:260px;margin-bottom:20px;
+}
+.footer-socials{display:flex;gap:16px;flex-wrap:wrap;}
+.footer-socials a{
+  font-size:clamp(9px,1vw,11px);letter-spacing:0.2em;
+  color:var(--text-sm);transition:color 0.3s;
+  text-transform:uppercase;
+}
+.footer-socials a:hover{color:var(--text-md);}
+.footer-h{
+  font-size:clamp(8px,1vw,9px);letter-spacing:0.3em;
+  color:var(--gold-dk);text-transform:uppercase;
+  margin-bottom:clamp(14px,2vw,20px);
+}
+.footer-links{display:flex;flex-direction:column;gap:clamp(7px,1vw,10px);}
+.footer-links a{
+  font-size:clamp(11px,1.3vw,13px);color:var(--text-sm);
+  transition:color 0.3s;
+}
+.footer-links a:hover{color:var(--text-md);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:clamp(20px,3vw,28px);
+  border-top:0.5px solid rgba(200,144,26,0.1);
+  flex-wrap:wrap;gap:clamp(12px,2vw,16px);
+}
+.footer-copy{font-size:clamp(9px,1vw,11px);color:var(--text-sm);}
+.clean-badges{display:flex;flex-wrap:wrap;gap:clamp(6px,1vw,10px);}
+.cb{
+  font-size:clamp(7px,0.9vw,9px);letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--green);
+  border:0.5px solid rgba(29,158,117,0.3);
+  padding:2px clamp(6px,1vw,8px);
+}
+
+/* ═══════════════════════════════
+   RESPONSIVE — TABLET (≤900px)
+═══════════════════════════════ */
+@media(max-width:900px){
+  :root{--section-h:clamp(20px,5vw,48px);}
+  .nav-links{display:none;}
+  .nav-cta{display:none;}
+  .hamburger{display:flex;}
+
+  .products-grid{grid-template-columns:1fr;}
+  .products-header .section-body{text-align:left;max-width:100%;}
+  .products-header{flex-direction:column;align-items:flex-start;}
+
+  .story-grid{grid-template-columns:1fr;gap:40px;}
+  .story-visual{height:300px;order:-1;}
+
+  .evolves-grid{grid-template-columns:1fr;gap:40px;}
+
+  .formula-cols{grid-template-columns:1fr;gap:36px;}
+
+  .why-grid{grid-template-columns:1fr 1fr;}
+
+  .trio-grid{grid-template-columns:1fr;gap:48px;}
+  .trio-visual{order:-1;}
+
+  .origins-grid{grid-template-columns:1fr 1fr;}
+
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+}
+
+/* ═══════════════════════════════
+   RESPONSIVE — MOBILE (≤580px)
+═══════════════════════════════ */
+@media(max-width:580px){
+  :root{--section-h:20px;--section-v:clamp(52px,12vw,80px);}
+
+  .hero-title{font-size:clamp(40px,12vw,64px);}
+
+  .products-grid{grid-template-columns:1fr;}
+  .pcard{padding:28px 20px;}
+
+  .story-visual{height:280px;}
+  .story-stat:nth-of-type(1){top:8%;right:0%;}
+  .story-stat:nth-of-type(2){bottom:8%;left:0%;}
+
+  .why-grid{grid-template-columns:1fr;}
+
+  .formula-cols{grid-template-columns:1fr;}
+
+  .origins-grid{grid-template-columns:1fr;}
+
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-grid > div:nth-child(2),
+  .footer-grid > div:nth-child(3),
+  .footer-grid > div:nth-child(4){
+    display:none;
+  }
+
+  .pullquote{padding:52px var(--section-h);}
+
+  .trio-grid{grid-template-columns:1fr;}
+  .trio-visual{min-height:260px;}
+
+  .hero-scroll{display:none;}
+
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+}
+
+/* ═══════════════════════════════
+   HERO ANIMATIONS (initial load)
+═══════════════════════════════ */
+.h-a1{opacity:0;animation:fadeUp 0.8s 0.1s both;}
+.h-a2{opacity:0;animation:fadeUp 0.8s 0.3s both;}
+.h-a3{opacity:0;animation:fadeUp 0.8s 0.5s both;}
+.h-a4{opacity:0;animation:fadeUp 0.8s 0.7s both;}
+.h-a5{opacity:0;animation:fadeUp 0.8s 0.9s both;}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">RAAH<small>رَاہ · The Path</small></a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#formula">Formula</a></li>
+    <li><a href="#trio">Gift Set</a></li>
+    <li><a href="#buy">Buy</a></li>
+  </ul>
+  <a href="#buy" class="nav-cta">Shop Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#collection">Collection</a>
+  <a href="#story">Our Story</a>
+  <a href="#formula">Clean Formula</a>
+  <a href="#trio">Gift Set</a>
+  <a href="#buy">Buy Now</a>
+  <a href="#buy" class="btn btn-gold">Shop Now</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <p class="eyebrow h-a1">Kannauj Oud · Ancient Silk Route Heritage</p>
+    <h1 class="hero-title h-a2">Your car has<br>a scent.<br><em>Make it count.</em></h1>
+    <p class="hero-sub h-a3">Premium Natural Car Freshener · Made in India</p>
+    <p class="hero-tagline h-a4">"Ancient wood. Modern road."</p>
+    <div class="hero-btns h-a5">
+      <a href="#collection" class="btn btn-gold">Explore Collection</a>
+      <a href="#story" class="btn btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-txt">Scroll</span>
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Phthalate-Free</span>
+    <span class="ticker-item">Paraben-Free</span>
+    <span class="ticker-item">Natural Kannauj Oud</span>
+    <span class="ticker-item">Lasts 25–30 Days</span>
+    <span class="ticker-item">No Formaldehyde</span>
+    <span class="ticker-item">IFRA Compliant</span>
+    <span class="ticker-item">Made in India</span>
+    <span class="ticker-item">Phthalate-Free</span>
+    <span class="ticker-item">Paraben-Free</span>
+    <span class="ticker-item">Natural Kannauj Oud</span>
+    <span class="ticker-item">Lasts 25–30 Days</span>
+    <span class="ticker-item">No Formaldehyde</span>
+    <span class="ticker-item">IFRA Compliant</span>
+    <span class="ticker-item">Made in India</span>
+  </div>
+</div>
+
+<!-- ── COLLECTION ── -->
+<section class="section section-alt" id="collection">
+  <div class="products-header">
+    <div>
+      <p class="eyebrow reveal">The Collection</p>
+      <h2 class="section-title reveal">Three roads.<br><em>One brand.</em></h2>
+    </div>
+    <p class="section-body reveal">Each scent is a route. Each card a journey. Crafted from natural ingredients sourced from India's fragrance heartland.</p>
+  </div>
+  <div class="products-grid">
+
+    <div class="pcard c-oud reveal">
+      <p class="pcard-num">01</p>
+      <svg class="pcard-icon" viewBox="0 0 48 48" fill="none">
+        <polygon points="24,6 26.5,17 38,17 29,23.5 32.5,35 24,28 15.5,35 19,23.5 10,17 21.5,17" fill="#C8901A" opacity="0.85"/>
+      </svg>
+      <h3 class="pcard-name">Silk Route</h3>
+      <p class="pcard-scent">Oud & Amber</p>
+      <p class="pcard-desc">Deep, smoky, resinous. The scent of ancient trade routes — kings, merchants, and wayfarers who moved with purpose across three continents.</p>
+      <div class="notes">
+        <span class="note">Smoked Oud</span>
+        <span class="note">Dark Amber</span>
+        <span class="note">Dry Resin</span>
+      </div>
+      <div class="pcard-price">₹99 <span>10g · Lasts 25–30 days</span></div>
+    </div>
+
+    <div class="pcard c-ocean reveal">
+      <p class="pcard-num">02</p>
+      <svg class="pcard-icon" viewBox="0 0 48 48" fill="none">
+        <path d="M6,22 Q13,15 20,22 Q27,29 34,22 Q41,15 48,22" stroke="#2A6A9A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M6,31 Q13,24 20,31 Q27,38 34,31 Q41,24 48,31" stroke="#2A6A9A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.55"/>
+      </svg>
+      <h3 class="pcard-name">Coastal Run</h3>
+      <p class="pcard-scent">Ocean & Citrus</p>
+      <p class="pcard-desc">Clean, energising, universally loved. The freshness of open water at dawn — bergamot over sea spray, settling into driftwood and white musk.</p>
+      <div class="notes">
+        <span class="note">Sea Spray</span>
+        <span class="note">Bergamot</span>
+        <span class="note">White Musk</span>
+      </div>
+      <div class="pcard-price">₹99 <span>10g · Lasts 25–30 days</span></div>
+    </div>
+
+    <div class="pcard c-lav reveal">
+      <p class="pcard-num">03</p>
+      <svg class="pcard-icon" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="7" fill="#6A4AB7" opacity="0.55"/>
+        <ellipse cx="24" cy="13" rx="5" ry="8" fill="#8A6AD0" opacity="0.45"/>
+        <ellipse cx="24" cy="35" rx="5" ry="8" fill="#8A6AD0" opacity="0.45"/>
+        <ellipse cx="13" cy="24" rx="8" ry="5" fill="#8A6AD0" opacity="0.45"/>
+        <ellipse cx="35" cy="24" rx="8" ry="5" fill="#8A6AD0" opacity="0.45"/>
+        <circle cx="24" cy="24" r="4" fill="#C8A8F0" opacity="0.75"/>
+      </svg>
+      <h3 class="pcard-name">Dusk Garden</h3>
+      <p class="pcard-scent">Lavender & Vanilla</p>
+      <p class="pcard-desc">Calming, warm, healing. French lavender into warm vanilla, grounded by sandalwood. The scent of a garden at the hour the world slows down.</p>
+      <div class="notes">
+        <span class="note">French Lavender</span>
+        <span class="note">Warm Vanilla</span>
+        <span class="note">Sandalwood</span>
+      </div>
+      <div class="pcard-price">₹99 <span>10g · Lasts 25–30 days</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── STORY ── -->
+<section class="section" id="story">
+  <div class="story-grid">
+    <div class="story-visual">
+      <div class="s-rings">
+        <div class="s-ring s-ring-1"></div>
+        <div class="s-ring s-ring-2"></div>
+        <div class="s-ring s-ring-3"></div>
+      </div>
+      <!-- Arch card -->
+      <svg class="arch-card" viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6,60 Q6,6 60,6 Q114,6 114,60 L114,188 Q114,194 108,194 L12,194 Q6,194 6,188 Z" fill="#15100A" stroke="#B8841E" stroke-width="0.8"/>
+        <path d="M10,60 Q10,10 60,10 Q110,10 110,60 L110,186 Q110,192 104,192 L16,192 Q10,192 10,186 Z" fill="none" stroke="#7A5A15" stroke-width="0.3" opacity="0.4"/>
+        <line x1="10" y1="32" x2="110" y2="32" stroke="#B8841E" stroke-width="0.5" opacity="0.4"/>
+        <polygon points="60,42 63,52 73,52 65.5,57.5 68,67 60,62 52,67 54.5,57.5 47,52 57,52" fill="#B8841E" opacity="0.85"/>
+        <text x="60" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#C8901A" letter-spacing="4">RAAH</text>
+        <text x="60" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="6" fill="#7A5A15" letter-spacing="3">رَاہ · THE PATH</text>
+        <line x1="22" y1="112" x2="98" y2="112" stroke="#B8841E" stroke-width="0.4" opacity="0.4"/>
+        <text x="60" y="124" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#9A7020" letter-spacing="2">SILK ROUTE</text>
+        <text x="60" y="135" text-anchor="middle" font-family="Georgia,serif" font-size="5.5" fill="#5A4010" letter-spacing="1">OUD · AMBER · RESIN</text>
+        <path d="M28,148 Q36,142 44,148 Q52,154 60,148 Q68,142 76,148 Q84,154 92,148" stroke="#B8841E" stroke-width="0.6" fill="none" opacity="0.45"/>
+        <path d="M30,156 Q38,150 46,156 Q54,162 62,156 Q70,150 78,156 Q86,162 90,156" stroke="#B8841E" stroke-width="0.4" fill="none" opacity="0.3"/>
+        <text x="60" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="6" fill="#5A4010" font-style="italic">Make it count.</text>
+        <circle cx="60" cy="8" r="4" fill="#0A0804" stroke="#B8841E" stroke-width="0.7"/>
+        <rect x="57" y="2" width="6" height="8" rx="2" fill="#B8841E"/>
+      </svg>
+      <div class="story-stat">
+        <div class="stat-n">3,000+</div>
+        <div class="stat-l">Years of oud heritage</div>
+      </div>
+      <div class="story-stat">
+        <div class="stat-n">Zero</div>
+        <div class="stat-l">Toxic chemicals</div>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow reveal">The Origin</p>
+      <h2 class="section-title reveal">Born from the<br><em>Silk Route.</em></h2>
+      <div class="gold-line reveal"></div>
+      <p class="section-body reveal">For over 3,000 years, oud resin travelled the ancient Silk Route — from the forests of Assam through the attar houses of Kannauj to the courts of Arabia and Persia. It was the scent of kings, merchants, and wayfarers who moved with purpose.</p>
+      <br>
+      <p class="section-body reveal">We noticed that every car freshener in India was made with synthetic chemicals, undisclosed ingredients, and scents that died in two days. We went to Kannauj — India's fragrance capital — and brought back something different.</p>
+      <div class="gold-line reveal"></div>
+      <div class="btn-row reveal">
+        <a href="#formula" class="btn btn-outline">See Our Formula</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EVOLVES ── -->
+<section class="section section-alt">
+  <div class="evolves-grid">
+    <div>
+      <p class="eyebrow reveal">The Difference</p>
+      <h2 class="section-title reveal">A scent that<br><em>evolves.</em></h2>
+      <div class="gold-line reveal"></div>
+      <p class="section-body reveal">Most car fresheners dump all scent in two days then die. RAAH's natural oud in DPG oil carrier releases slowly across 30 days — each phase distinct, each week a new character. It is not fade. It is transformation.</p>
+    </div>
+    <div>
+      <div class="phase reveal">
+        <div class="phase-n">01</div>
+        <div>
+          <p class="phase-wk">Week 1 · Days 1–10</p>
+          <h4 class="phase-t">The Smoke</h4>
+          <p class="phase-d">Raw, bold smoked oud dominates. The opening statement. Strong, unmistakable, ancient.</p>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-n">02</div>
+        <div>
+          <p class="phase-wk">Week 2 · Days 11–20</p>
+          <h4 class="phase-t">The Warmth</h4>
+          <p class="phase-d">Dark amber emerges as oud settles. Richer, rounder, the character of the road reveals itself.</p>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-n">03</div>
+        <div>
+          <p class="phase-wk">Week 3–4 · Days 21–30</p>
+          <h4 class="phase-t">The Depth</h4>
+          <p class="phase-d">Pure dry resin. Intimate, complex, the final chapter of the journey.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FORMULA ── -->
+<section class="section" id="formula">
+  <p class="eyebrow reveal">Full Transparency</p>
+  <h2 class="section-title reveal">What's in RAAH.<br><em>And what is not.</em></h2>
+  <p class="section-body reveal" style="max-width:520px;">We print every ingredient on every pack. No hidden chemicals. No "fragrance" catch-all. This is the complete formula for Silk Route.</p>
+  <div class="formula-cols">
+    <div class="reveal">
+      <p class="col-head">What is in every card</p>
+      <div class="f-row"><div><div class="f-name">Natural oud attar</div><div class="f-src">Kannauj, UP — steam distilled</div></div><span class="tag tag-a">12%</span></div>
+      <div class="f-row"><div><div class="f-name">Ambroxide</div><div class="f-src">Amber depth — IFRA approved</div></div><span class="tag tag-a">8%</span></div>
+      <div class="f-row"><div><div class="f-name">Cedarwood oil</div><div class="f-src">Atlas cedar — steam distilled</div></div><span class="tag tag-a">5%</span></div>
+      <div class="f-row"><div><div class="f-name">Vetiver oil</div><div class="f-src">Indian khus — Rajasthan</div></div><span class="tag tag-a">3%</span></div>
+      <div class="f-row"><div><div class="f-name">Benzyl benzoate</div><div class="f-src">Natural fixative — balsam tree</div></div><span class="tag tag-a">2%</span></div>
+      <div class="f-row"><div><div class="f-name">Dipropylene glycol</div><div class="f-src">Clean carrier — paraben-free</div></div><span class="tag tag-a">70%</span></div>
+    </div>
+    <div class="reveal">
+      <p class="col-head">What is NOT in any RAAH product</p>
+      <div class="f-row"><div><div class="f-name">Phthalates</div><div class="f-src">Hormone disruptors</div></div><span class="tag tag-g">ZERO</span></div>
+      <div class="f-row"><div><div class="f-name">Parabens</div><div class="f-src">Linked to health risks</div></div><span class="tag tag-g">ZERO</span></div>
+      <div class="f-row"><div><div class="f-name">Formaldehyde</div><div class="f-src">Known carcinogen</div></div><span class="tag tag-g">ZERO</span></div>
+      <div class="f-row"><div><div class="f-name">Synthetic musks</div><div class="f-src">Neurotoxic, bioaccumulates</div></div><span class="tag tag-g">ZERO</span></div>
+      <div class="f-row"><div><div class="f-name">Benzene / Toluene</div><div class="f-src">VOC solvents — carcinogenic</div></div><span class="tag tag-g">ZERO</span></div>
+      <div class="f-row"><div><div class="f-name">1,4-Dichlorobenzene</div><div class="f-src">In most budget fresheners</div></div><span class="tag tag-g">ZERO</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY ── -->
+<section class="section section-alt">
+  <p class="eyebrow reveal">Why RAAH</p>
+  <h2 class="section-title reveal">Built different.<br><em>By design.</em></h2>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <svg class="why-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#C8901A" stroke-width="1"/><path d="M16,8 L16,16 L22,16" stroke="#C8901A" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <h4 class="why-t">Lasts 25–30 days</h4>
+      <p class="why-d">Oil-based DPG carrier releases fragrance molecules slowly. Not a burst that fades — a journey that evolves.</p>
+    </div>
+    <div class="why-item reveal">
+      <svg class="why-icon" viewBox="0 0 32 32" fill="none"><path d="M8,24 L16,8 L24,24" stroke="#C8901A" stroke-width="1" stroke-linecap="round"/><path d="M11,18 L21,18" stroke="#C8901A" stroke-width="1" stroke-linecap="round"/></svg>
+      <h4 class="why-t">Wrapper control</h4>
+      <p class="why-d">Peel a third for subtle trail. Half for rich presence. Fully unwrap for maximum intensity. You control the story.</p>
+    </div>
+    <div class="why-item reveal">
+      <svg class="why-icon" viewBox="0 0 32 32" fill="none"><path d="M16,4 L18,12 L26,12 L20,17 L22,25 L16,20 L10,25 L12,17 L6,12 L14,12 Z" stroke="#C8901A" stroke-width="1" fill="none"/></svg>
+      <h4 class="why-t">Kannauj heritage</h4>
+      <p class="why-d">Sourced from India's GI-tagged fragrance capital. Attar houses with 400 years of distillation craft.</p>
+    </div>
+    <div class="why-item reveal">
+      <svg class="why-icon" viewBox="0 0 32 32" fill="none"><rect x="6" y="14" width="20" height="12" rx="2" stroke="#C8901A" stroke-width="1"/><path d="M11,14 L11,10 Q11,6 16,6 Q21,6 21,10 L21,14" stroke="#C8901A" stroke-width="1" stroke-linecap="round"/></svg>
+      <h4 class="why-t">Fully transparent</h4>
+      <p class="why-d">Every ingredient printed on every pack. No hidden chemicals. What you see is exactly what you breathe.</p>
+    </div>
+    <div class="why-item reveal">
+      <svg class="why-icon" viewBox="0 0 32 32" fill="none"><path d="M16,6 Q22,10 24,16 Q22,22 16,26 Q10,22 8,16 Q10,10 16,6Z" stroke="#C8901A" stroke-width="1" fill="none"/><circle cx="16" cy="16" r="3" fill="#C8901A" opacity="0.5"/></svg>
+      <h4 class="why-t">Zero toxins</h4>
+      <p class="why-d">No phthalates, no parabens, no formaldehyde. Safe for your family on your daily 45-minute commute.</p>
+    </div>
+    <div class="why-item reveal">
+      <svg class="why-icon" viewBox="0 0 32 32" fill="none"><path d="M8,16 L14,22 L24,10" stroke="#C8901A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="12" stroke="#C8901A" stroke-width="0.5" opacity="0.5"/></svg>
+      <h4 class="why-t">IFRA compliant</h4>
+      <p class="why-d">All materials meet International Fragrance Association standards. Every batch documented with certificates.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRIO ── -->
+<section class="section" id="trio">
+  <div class="trio-grid">
+    <div class="trio-visual reveal">
+      <div class="box-wrap">
+        <div class="box-lid">
+          <span>The Journey Collection · Pack of 3</span>
+        </div>
+        <div class="box-body">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <polygon points="18,4 20,13 29,13 22,18.5 24.5,27 18,22.5 11.5,27 14,18.5 7,13 16,13" fill="#B8841E" opacity="0.85"/>
+            <circle cx="18" cy="16" r="3" fill="#15100A"/>
+          </svg>
+          <div class="box-brand">RAAH</div>
+          <div class="box-coll">The Journey Collection</div>
+          <div class="box-dots">
+            <div class="box-dot" style="background:#C8901A;"></div>
+            <div class="box-dot" style="background:#2A6A9A;"></div>
+            <div class="box-dot" style="background:#6A4AB7;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow reveal">The Gift Set</p>
+      <h2 class="section-title reveal">Three roads.<br><em>One box.</em></h2>
+      <div class="gold-line reveal"></div>
+      <div class="tf reveal">
+        <div class="tf-bar"></div>
+        <div><h5 class="tf-t">All three scents · One box</h5><p class="tf-d">Silk Route, Coastal Run, and Dusk Garden. Change with your mood, your city, your season. The complete RAAH collection.</p></div>
+      </div>
+      <div class="tf reveal">
+        <div class="tf-bar"></div>
+        <div><h5 class="tf-t">Wax seal + satin ribbon</h5><p class="tf-d">Gold RAAH wax emblem, dark kraft tissue, each card individually pouched. An unboxing that deserves to be photographed.</p></div>
+      </div>
+      <div class="tf reveal">
+        <div class="tf-bar"></div>
+        <div><h5 class="tf-t">3 months of premium fragrance</h5><p class="tf-d">One card per month. 90 days of evolving scent. Cheaper than three Godrej Aer Clicks.</p></div>
+      </div>
+      <div class="trio-price reveal">
+        <div class="trio-price-n">₹259</div>
+        <div class="trio-price-l">Pack of 3 · All three scents<br><span style="color:var(--gold);font-size:clamp(10px,1.2vw,11px);">Free shipping above ₹199</span></div>
+      </div>
+      <div class="btn-row reveal" style="margin-top:clamp(20px,3vw,28px);">
+        <a href="#buy" class="btn btn-gold">Buy the Gift Set</a>
+        <a href="#buy" class="btn btn-outline">Single Cards ₹99</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ORIGINS ── -->
+<section class="section section-alt">
+  <p class="eyebrow reveal">The Roots</p>
+  <h2 class="section-title reveal">Where RAAH<br><em>comes from.</em></h2>
+  <div class="origins-grid">
+    <div class="origin reveal">
+      <div class="origin-n">400</div>
+      <h4 class="origin-t">Years of Kannauj</h4>
+      <p class="origin-d">Kannauj in UP has been India's fragrance capital since the Mughal era. GI-tagged. Traditional deg-bhapka hydrodistillation. Every drop of oud in RAAH comes from here.</p>
+    </div>
+    <div class="origin reveal">
+      <div class="origin-n">0</div>
+      <h4 class="origin-t">Hidden Chemicals</h4>
+      <p class="origin-d">A 2007 NRDC study found phthalates in every tested car freshener — none of which listed them on the label. RAAH lists every ingredient. Nothing hidden.</p>
+    </div>
+    <div class="origin reveal">
+      <div class="origin-n">30</div>
+      <h4 class="origin-t">Days, Guaranteed</h4>
+      <p class="origin-d">Oud and resin are the heaviest fragrance molecules in perfumery. Our DPG carrier ensures slow, even release for a full month — not a two-day burst.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PULLQUOTE ── -->
+<div class="pullquote">
+  <p class="pq-text reveal">"Finally a car freshener that doesn't smell like a chemical plant and actually lasts. The oud on day 20 is better than day 1."</p>
+  <p class="pq-attr reveal">Early customer · Bengaluru · Verified buyer</p>
+</div>
+
+<!-- ── BUY ── -->
+<section class="buy" id="buy">
+  <p class="eyebrow reveal">Get RAAH</p>
+  <h2 class="buy-title reveal">Your car has a scent.<br><em>Make it count.</em></h2>
+  <p class="buy-desc reveal">Available as single cards, double packs, and the Journey Collection gift set. Ships across India in 2–5 days. Prime delivery on Amazon.</p>
+  <div class="btn-row reveal" style="justify-content:center;">
+    <a href="#" class="btn btn-gold">Shop on raah.in</a>
+    <a href="#" class="btn btn-outline">View on Amazon</a>
+  </div>
+  <div class="channels reveal">
+    <a href="#" class="ch-btn">Amazon India</a>
+    <a href="#" class="ch-btn">Flipkart</a>
+    <a href="#" class="ch-btn">Blinkit</a>
+    <a href="#" class="ch-btn">Zepto</a>
+    <a href="#" class="ch-btn">Nykaa</a>
+    <a href="#" class="ch-btn">Swiggy Instamart</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">RAAH</div>
+      <p class="footer-tag">Ancient wood. Modern road. Premium natural car fragrance, crafted from Kannauj oud. Made in India.</p>
+      <div class="footer-socials">
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-h">Collection</p>
+      <ul class="footer-links">
+        <li><a href="#collection">Silk Route</a></li>
+        <li><a href="#collection">Coastal Run</a></li>
+        <li><a href="#collection">Dusk Garden</a></li>
+        <li><a href="#trio">Journey Gift Set</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-h">Brand</p>
+      <ul class="footer-links">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#formula">Clean Formula</a></li>
+        <li><a href="#collection">Why RAAH</a></li>
+        <li><a href="#">Kannauj Heritage</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-h">Support</p>
+      <ul class="footer-links">
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Corporate Gifting</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 RAAH Fragrances. Made in India with Kannauj Oud. All rights reserved.</p>
+    <div class="clean-badges">
+      <span class="cb">Phthalate-Free</span>
+      <span class="cb">Paraben-Free</span>
+      <span class="cb">IFRA Compliant</span>
+      <span class="cb">Made in India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+  });
+},{threshold:0.08,rootMargin:'0px 0px -32px 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  // stagger siblings in grids
+  const parent=el.parentElement;
+  if(parent){
+    const siblings=[...parent.children].filter(c=>c.classList.contains('reveal'));
+    const idx=siblings.indexOf(el);
+    if(idx>0)el.style.transitionDelay=(idx*0.1)+'s';
+  }
+  obs.observe(el);
+});
+
+// Hamburger
+const hb=document.getElementById('hamburger');
+const mm=document.getElementById('mobileMenu');
+hb.addEventListener('click',()=>{
+  hb.classList.toggle('open');
+  mm.classList.toggle('open');
+  document.body.style.overflow=mm.classList.contains('open')?'hidden':'';
+});
+// Close on link click
+mm.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    hb.classList.remove('open');
+    mm.classList.remove('open');
+    document.body.style.overflow='';
+  });
+});
+
+// Nav shrink on scroll
+const nav=document.getElementById('nav');
+let lastY=0;
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  if(y>80){
+    nav.style.setProperty('--nav-h','56px');
+    nav.querySelector('.nav-logo small').style.display='none';
+  } else {
+    nav.style.setProperty('--nav-h','70px');
+    nav.querySelector('.nav-logo small').style.display='block';
+  }
+  lastY=y;
+},{passive:true});
+</script>
+</body>
+</html>
